@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HR SkillMap — Build Your HR Career</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a14;--card:#12121f;--accent:#7c3aed;--accent2:#06b6d4;
+    --text:#e2e8f0;--muted:#94a3b8;--border:#1e1e35;
+  }
+  body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 6%;position:sticky;top:0;z-index:100;background:rgba(10,10,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .logo{font-size:1.4rem;font-weight:800;background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:.2s}
+  .nav-links a:hover{color:var(--text)}
+  .cta-btn{background:linear-gradient(135deg,#7c3aed,#06b6d4);border:none;padding:.6rem 1.4rem;border-radius:50px;color:#fff;font-weight:600;cursor:pointer;font-size:.9rem;transition:.2s}
+  .cta-btn:hover{opacity:.85;transform:translateY(-1px)}
+
+  /* HERO */
+  .hero{text-align:center;padding:6rem 6% 4rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(ellipse,rgba(124,58,237,.18) 0%,transparent 65%);pointer-events:none}
+  .badge{display:inline-block;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.4);padding:.35rem 1rem;border-radius:50px;font-size:.8rem;color:#a78bfa;margin-bottom:1.5rem;letter-spacing:.05em}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.15;margin-bottom:1.2rem}
+  .hero h1 span{background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 2.5rem;line-height:1.7}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(135deg,#7c3aed,#06b6d4);padding:.85rem 2rem;border-radius:50px;color:#fff;font-weight:700;cursor:pointer;border:none;font-size:1rem;transition:.2s}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,.4)}
+  .btn-outline{background:transparent;padding:.85rem 2rem;border-radius:50px;color:var(--text);border:1px solid var(--border);font-weight:600;cursor:pointer;font-size:1rem;transition:.2s}
+  .btn-outline:hover{border-color:#7c3aed;color:#a78bfa}
+
+  /* STATS */
+  .stats{display:flex;justify-content:center;gap:3rem;padding:2.5rem 6%;flex-wrap:wrap;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .stat h3{font-size:2rem;font-weight:800;background:linear-gradient(90deg,#7c3aed,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stat p{color:var(--muted);font-size:.85rem;margin-top:.2rem}
+
+  /* SECTION HEADERS */
+  .section-label{text-align:center;margin-bottom:3rem}
+  .section-label .tag{display:inline-block;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);padding:.3rem .9rem;border-radius:50px;font-size:.78rem;color:#67e8f9;margin-bottom:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  .section-label h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800}
+  .section-label p{color:var(--muted);margin-top:.6rem;font-size:.95rem}
+
+  /* ROLE TABS */
+  .roles-section{padding:5rem 6%}
+  .tab-bar{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+  .tab{padding:.55rem 1.3rem;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.87rem;transition:.2s}
+  .tab:hover{border-color:#7c3aed;color:#a78bfa}
+  .tab.active{background:linear-gradient(135deg,#7c3aed,#06b6d4);border-color:transparent;color:#fff;font-weight:600}
+
+  .role-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;display:none;animation:fadeIn .3s ease}
+  .role-card.active{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .role-header{grid-column:1/-1;display:flex;align-items:center;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+  .role-icon{font-size:2.2rem;background:rgba(124,58,237,.15);padding:.8rem;border-radius:14px;border:1px solid rgba(124,58,237,.25)}
+  .role-header h3{font-size:1.4rem;font-weight:700}
+  .role-header p{color:var(--muted);font-size:.9rem;margin-top:.2rem}
+
+  .skills-col h4,.sources-col h4{font-size:.95rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+  .skills-col h4::before{content:'⚡';font-size:.9rem}
+  .sources-col h4::before{content:'📚';font-size:.9rem}
+  .skill-tag{display:inline-flex;align-items:center;gap:.4rem;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);padding:.4rem .9rem;border-radius:50px;font-size:.8rem;color:#c4b5fd;margin:.3rem .2rem}
+  .skill-tag.core{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.3);color:#67e8f9}
+  .source-item{display:flex;align-items:center;gap:.75rem;padding:.75rem;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:.6rem;border:1px solid var(--border);transition:.2s}
+  .source-item:hover{border-color:#7c3aed;background:rgba(124,58,237,.06)}
+  .src-logo{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+  .source-item .src-info p{font-size:.85rem;font-weight:600}
+  .source-item .src-info span{font-size:.75rem;color:var(--muted)}
+  .src-badge{margin-left:auto;padding:.2rem .6rem;border-radius:50px;font-size:.7rem;font-weight:600}
+  .src-badge.free{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+  .src-badge.paid{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+
+  /* LEARNING PATH */
+  .path-section{padding:5rem 6%;background:rgba(255,255,255,.015)}
+  .path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem}
+  .path-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;transition:.25s}
+  .path-card:hover{border-color:#7c3aed;transform:translateY(-4px);box-shadow:0 12px 40px rgba(124,58,237,.15)}
+  .path-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+  .path-card:nth-child(1)::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+  .path-card:nth-child(2)::before{background:linear-gradient(90deg,#06b6d4,#22d3ee)}
+  .path-card:nth-child(3)::before{background:linear-gradient(90deg,#10b981,#34d399)}
+  .path-card:nth-child(4)::before{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+  .step-num{font-size:.75rem;color:var(--muted);margin-bottom:.6rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .path-card h4{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+  .path-card p{color:var(--muted);font-size:.83rem;line-height:1.6}
+
+  /* PLATFORMS */
+  .platforms-section{padding:5rem 6%}
+  .platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:3rem}
+  .platform-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem;text-align:center;transition:.2s;cursor:pointer}
+  .platform-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .platform-card .p-icon{font-size:2rem;margin-bottom:.6rem}
+  .platform-card p{font-size:.85rem;font-weight:600}
+  .platform-card span{font-size:.75rem;color:var(--muted)}
+
+  /* CTA BANNER */
+  .cta-section{padding:5rem 6%;text-align:center}
+  .cta-box{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(6,182,212,.15));border:1px solid rgba(124,58,237,.3);border-radius:24px;padding:4rem 2rem}
+  .cta-box h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;margin-bottom:1rem}
+  .cta-box p{color:var(--muted);font-size:1rem;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem 6%;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
+
+  @media(max-width:700px){
+    .role-card.active{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .stats{gap:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">HR SkillMap</div>
+  <ul class="nav-links">
+    <li><a href="#roles">Roles</a></li>
+    <li><a href="#path">Learning Path</a></li>
+    <li><a href="#platforms">Platforms</a></li>
+  </ul>
+  <button class="cta-btn">Get Started Free</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🚀 Your HR Career Roadmap</div>
+  <h1>Master Every <span>HR Role</span><br/>with the Right Skills</h1>
+  <p>Discover the exact skillset required for each HR role — and the best platforms to learn them. From Recruiter to CHRO, we've mapped it all.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'})">Explore HR Roles ↓</button>
+    <button class="btn-outline" onclick="document.getElementById('path').scrollIntoView({behavior:'smooth'})">View Learning Path</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><h3>12+</h3><p>HR Roles Mapped</p></div>
+  <div class="stat"><h3>60+</h3><p>In-Demand Skills</p></div>
+  <div class="stat"><h3>20+</h3><p>Learning Platforms</p></div>
+  <div class="stat"><h3>100%</h3><p>Free to Explore</p></div>
+</div>
+
+<!-- ROLES -->
+<section class="roles-section" id="roles">
+  <div class="section-label">
+    <div class="tag">HR Roles</div>
+    <h2>Find Your Role & Skills</h2>
+    <p>Click a role to see the required skills and where to learn them</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchRole('recruiter',this)">🔍 Recruiter</button>
+    <button class="tab" onclick="switchRole('hrbp',this)">🤝 HR Business Partner</button>
+    <button class="tab" onclick="switchRole('lnd',this)">📈 L&D Specialist</button>
+    <button class="tab" onclick="switchRole('comp',this)">💰 Compensation Analyst</button>
+    <button class="tab" onclick="switchRole('hris',this)">🖥️ HRIS Analyst</button>
+    <button class="tab" onclick="switchRole('chro',this)">👑 CHRO</button>
+  </div>
+
+  <!-- RECRUITER -->
+  <div class="role-card active" id="role-recruiter">
+    <div class="role-header">
+      <div class="role-icon">🔍</div>
+      <div><h3>Talent Acquisition / Recruiter</h3><p>Source, attract, and hire top talent for the organization</p></div>
+    </div>
+    <div class="skills-col">
+      <h4>Key Skills</h4>
+      <div><span class="skill-tag core">Sourcing & Boolean Search</span><span class="skill-tag core">ATS Management</span><span class="skill-tag">Interviewing Techniques</span><span class="skill-tag">Employer Branding</span><span class="skill-tag">Candidate Experience</span><span class="skill-tag">Job Description Writing</span><span class="skill-tag core">LinkedIn Recruiting</span><span class="skill-tag">Offer Negotiation</span><span class="skill-tag">Data-Driven Hiring</span><span class="skill-tag">DEI in Hiring</span></div>
+    </div>
+    <div class="sources-col">
+      <h4>Where to Learn</h4>
+      <div class="source-item"><div class="src-logo" style="background:#0077b5">in</div><div class="src-info"><p>LinkedIn Learning</p><span>Recruiter Certification Path</span></div><span class="src-badge free">Free Trial</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#e0501a">🎓</div><div class="src-info"><p>SHRM eLearning</p><span>TA Fundamentals</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#2563eb">📘</div><div class="src-info"><p>Coursera — Google</p><span>Recruiting & Talent Mgmt</span></div><span class="src-badge free">Free Audit</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#7c3aed">🎯</div><div class="src-info"><p>Recruiter Academy</p><span>Boolean Search & Sourcing</span></div><span class="src-badge paid">Paid</span></div>
+    </div>
+  </div>
+
+  <!-- HRBP -->
+  <div class="role-card" id="role-hrbp">
+    <div class="role-header">
+      <div class="role-icon">🤝</div>
+      <div><h3>HR Business Partner (HRBP)</h3><p>Align HR strategy with business goals and serve as a strategic advisor</p></div>
+    </div>
+    <div class="skills-col">
+      <h4>Key Skills</h4>
+      <div><span class="skill-tag core">Strategic Thinking</span><span class="skill-tag core">Business Acumen</span><span class="skill-tag">Change Management</span><span class="skill-tag core">Data Analytics</span><span class="skill-tag">Stakeholder Management</span><span class="skill-tag">Workforce Planning</span><span class="skill-tag">Organizational Design</span><span class="skill-tag">Coaching & Mentoring</span><span class="skill-tag">Employee Relations</span></div>
+    </div>
+    <div class="sources-col">
+      <h4>Where to Learn</h4>
+      <div class="source-item"><div class="src-logo" style="background:#e0501a">🎓</div><div class="src-info"><p>SHRM-CP / SHRM-SCP</p><span>Globally recognized cert</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#2563eb">📘</div><div class="src-info"><p>Coursera — Wharton</p><span>Business Strategy for HR</span></div><span class="src-badge free">Free Audit</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#10b981">🌐</div><div class="src-info"><p>AIHR Academy</p><span>Strategic HR & HRBP Program</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#0077b5">in</div><div class="src-info"><p>LinkedIn Learning</p><span>Change Management Courses</span></div><span class="src-badge free">Free Trial</span></div>
+    </div>
+  </div>
+
+  <!-- L&D -->
+  <div class="role-card" id="role-lnd">
+    <div class="role-header">
+      <div class="role-icon">📈</div>
+      <div><h3>L&D Specialist</h3><p>Design and deliver learning programs to grow employee capabilities</p></div>
+    </div>
+    <div class="skills-col">
+      <h4>Key Skills</h4>
+      <div><span class="skill-tag core">Instructional Design</span><span class="skill-tag core">Needs Analysis (TNA)</span><span class="skill-tag">eLearning Tools (Articulate)</span><span class="skill-tag">Facilitation Skills</span><span class="skill-tag core">Kirkpatrick Model</span><span class="skill-tag">LMS Administration</span><span class="skill-tag">Content Curation</span><span class="skill-tag">Blended Learning</span><span class="skill-tag">ROI Measurement</span></div>
+    </div>
+    <div class="sources-col">
+      <h4>Where to Learn</h4>
+      <div class="source-item"><div class="src-logo" style="background:#f59e0b">📖</div><div class="src-info"><p>ATD (td.org)</p><span>CPTD Certification</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#8b5cf6">🎨</div><div class="src-info"><p>Articulate Rise 360</p><span>eLearning Design Practice</span></div><span class="src-badge free">Free Trial</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#2563eb">📘</div><div class="src-info"><p>Coursera</p><span>Learning How to Learn</span></div><span class="src-badge free">Free</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#10b981">🌐</div><div class="src-info"><p>AIHR</p><span>L&D Specialist Program</span></div><span class="src-badge paid">Paid</span></div>
+    </div>
+  </div>
+
+  <!-- COMP -->
+  <div class="role-card" id="role-comp">
+    <div class="role-header">
+      <div class="role-icon">💰</div>
+      <div><h3>Compensation & Benefits Analyst</h3><p>Design fair, competitive pay structures and employee benefit programs</p></div>
+    </div>
+    <div class="skills-col">
+      <h4>Key Skills</h4>
+      <div><span class="skill-tag core">Job Evaluation & Grading</span><span class="skill-tag core">Salary Benchmarking</span><span class="skill-tag">Excel & Data Modeling</span><span class="skill-tag core">Pay Equity Analysis</span><span class="skill-tag">Benefits Administration</span><span class="skill-tag">Labour Law Knowledge</span><span class="skill-tag">Market Survey Tools</span><span class="skill-tag">Total Rewards Strategy</span></div>
+    </div>
+    <div class="sources-col">
+      <h4>Where to Learn</h4>
+      <div class="source-item"><div class="src-logo" style="background:#e0501a">🎓</div><div class="src-info"><p>WorldatWork</p><span>CCP Certification</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#2563eb">📘</div><div class="src-info"><p>Coursera — UC Irvine</p><span>HR Management Specialization</span></div><span class="src-badge free">Free Audit</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#10b981">🌐</div><div class="src-info"><p>AIHR</p><span>Compensation & Benefits Course</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#0077b5">in</div><div class="src-info"><p>LinkedIn Learning</p><span>Advanced Excel for HR</span></div><span class="src-badge free">Free Trial</span></div>
+    </div>
+  </div>
+
+  <!-- HRIS -->
+  <div class="role-card" id="role-hris">
+    <div class="role-header">
+      <div class="role-icon">🖥️</div>
+      <div><h3>HRIS Analyst</h3><p>Manage HR technology systems and translate data into people insights</p></div>
+    </div>
+    <div class="skills-col">
+      <h4>Key Skills</h4>
+      <div><span class="skill-tag core">Workday / SAP SuccessFactors</span><span class="skill-tag core">HR Data Analytics</span><span class="skill-tag">SQL Basics</span><span class="skill-tag">Power BI / Tableau</span><span class="skill-tag core">System Configuration</span><span class="skill-tag">Process Automation</span><span class="skill-tag">Data Privacy (GDPR)</span><span class="skill-tag">Report Building</span><span class="skill-tag">Project Management</span></div>
+    </div>
+    <div class="sources-col">
+      <h4>Where to Learn</h4>
+      <div class="source-item"><div class="src-logo" style="background:#f97316">⚙️</div><div class="src-info"><p>Workday Learning</p><span>Official Workday Certification</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#3b82f6">📊</div><div class="src-info"><p>Microsoft Learn</p><span>Power BI for Beginners</span></div><span class="src-badge free">Free</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#10b981">🌐</div><div class="src-info"><p>AIHR</p><span>People Analytics Program</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#2563eb">📘</div><div class="src-info"><p>Coursera</p><span>SQL for Data Science</span></div><span class="src-badge free">Free Audit</span></div>
+    </div>
+  </div>
+
+  <!-- CHRO -->
+  <div class="role-card" id="role-chro">
+    <div class="role-header">
+      <div class="role-icon">👑</div>
+      <div><h3>Chief Human Resources Officer (CHRO)</h3><p>Lead the entire HR function and drive the people strategy at C-suite level</p></div>
+    </div>
+    <div class="skills-col">
+      <h4>Key Skills</h4>
+      <div><span class="skill-tag core">Executive Leadership</span><span class="skill-tag core">People Strategy</span><span class="skill-tag">Board-Level Communication</span><span class="skill-tag core">Culture & DEI Leadership</span><span class="skill-tag">M&A HR Integration</span><span class="skill-tag">Executive Coaching</span><span class="skill-tag">Financial Acumen</span><span class="skill-tag">Crisis Management</span><span class="skill-tag core">Future of Work</span></div>
+    </div>
+    <div class="sources-col">
+      <h4>Where to Learn</h4>
+      <div class="source-item"><div class="src-logo" style="background:#7c3aed">🎓</div><div class="src-info"><p>Harvard CHRO Program</p><span>Senior HR Leadership</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#e0501a">📖</div><div class="src-info"><p>SHRM Executive Network</p><span>C-Suite HR Strategy</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#10b981">🌐</div><div class="src-info"><p>AIHR</p><span>Chief HR Officer Program</span></div><span class="src-badge paid">Paid</span></div>
+      <div class="source-item"><div class="src-logo" style="background:#2563eb">📘</div><div class="src-info"><p>Coursera — Yale</p><span>Science of Well-Being & Leadership</span></div><span class="src-badge free">Free Audit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING PATH -->
+<section class="path-section" id="path">
+  <div class="section-label">
+    <div class="tag">Your Journey</div>
+    <h2>HR Career Learning Path</h2>
+    <p>A structured approach to growing your HR career</p>
+  </div>
+  <div class="path-grid">
+    <div class="path-card"><div class="step-num">Step 01</div><h4>🏗️ Build Foundations</h4><p>Start with HR fundamentals — employment law, payroll basics, and how organizations work. Get your SHRM or CIPD foundation cert.</p></div>
+    <div class="path-card"><div class="step-num">Step 02</div><h4>🎯 Pick Your Specialization</h4><p>Choose a lane: Recruiting, L&D, Compensation, HRIS, or HRBP. Go deep with role-specific courses and certifications.</p></div>
+    <div class="path-card"><div class="step-num">Step 03</div><h4>📊 Learn People Analytics</h4><p>Data skills are now essential for every HR role. Learn Excel, Power BI, and basic statistics to become data-literate.</p></div>
+    <div class="path-card"><div class="step-num">Step 04</div><h4>🚀 Go Strategic</h4><p>Develop business acumen, stakeholder influence, and leadership skills to move into senior HRBP or leadership roles.</p></div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms-section" id="platforms">
+  <div class="section-label">
+    <div class="tag">Top Platforms</div>
+    <h2>Best Places to Learn HR Skills</h2>
+    <p>Trusted by HR professionals worldwide</p>
+  </div>
+  <div class="platform-grid">
+    <div class="platform-card"><div class="p-icon">🎓</div><p>SHRM</p><span>Certifications & eLearning</span></div>
+    <div class="platform-card"><div class="p-icon">🌐</div><p>AIHR Academy</p><span>HR Specializations</span></div>
+    <div class="platform-card"><div class="p-icon">📘</div><p>Coursera</p><span>University Courses</span></div>
+    <div class="platform-card"><div class="p-icon">🔵</div><p>LinkedIn Learning</p><span>Bite-sized Skills</span></div>
+    <div class="platform-card"><div class="p-icon">📖</div><p>ATD (td.org)</p><span>L&D Focus</span></div>
+    <div class="platform-card"><div class="p-icon">💡</div><p>Udemy</p><span>Affordable Courses</span></div>
+    <div class="platform-card"><div class="p-icon">🏛️</div><p>Harvard Online</p><span>Executive Programs</span></div>
+    <div class="platform-card"><div class="p-icon">📊</div><p>DataCamp</p><span>HR Analytics & Data</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Ready to Level Up Your HR Career?</h2>
+    <p>Pick a role, map your skills, and start learning today. Your next HR opportunity is one skill away.</p>
+    <button class="btn-primary" onclick="document.getElementById('roles').scrollIntoView({behavior:'smooth'})">Start Exploring Roles →</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 HR SkillMap. Built to empower every HR professional on their career journey.</p>
+</footer>
+
+<script>
+  function switchRole(role, el) {
+    document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('role-' + role).classList.add('active');
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
